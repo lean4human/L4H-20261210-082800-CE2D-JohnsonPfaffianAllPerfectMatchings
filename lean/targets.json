@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082800-CE2D-JohnsonPfaffianAllPerfectMatchings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a nonnegative even integer, let $x_1<\\cdots<x_n$ be real numbers, and let $f:(0,\\infty)\\to(0,\\infty)$ be nonincreasing and log-convex. Define the skew-symmetric matrix $A_f(x)$ by\n\n$$\n(A_f(x))_{ij} =\n\\begin{cases}\nf(x_j-x_i), & i<j,\\\\\n0, & i=j,\\\\\n-f(x_i-x_j), & i>j.\n\\end{cases}\n$$\n\nA perfect matching of $\\{1,\\ldots,n\\}$ is a partition into unordered pairs. Write $w(M)$ for the weight of a matching $M$.\n\n$$\nw(M)=\\prod_{\\substack{\\{i,j\\}\\in M\\\\ i<j}} f(x_j-x_i)\n$$\n\nWrite $\\operatorname{cr}(N)$ for the number of unordered pairs of edges in $N$ whose endpoints interleave (for example, $\\{i,j\\}$ and $\\{k,\\ell\\}$ with $i<k<j<\\ell$). With the indices in increasing order, the Pfaffian is the following sum over all perfect matchings $N$.\n\n$$\n\\operatorname{Pf}(A_f(x))=\\sum_N (-1)^{\\operatorname{cr}(N)}w(N).\n$$\n\nThe conjecture asserts that for every perfect matching $M$,\n\n$$\nw(M)\\le \\operatorname{Pf}(A_f(x)).\n$$\n\nFor $n=0$, the empty matching has weight $1$ and the Pfaffian is $1$.",
+          "title": "Johnson’s Conjecture 7.1 on Pfaffian bounds for all perfect matchings",
+          "value": "The rainbow bound compares the Pfaffian with the product from the nested matching. For log-convex kernels, Conjecture 7.1 extends this comparison to every matching and therefore to the largest matching product."
+        },
+        "zh": {
+          "statement": "设 $n$ 是非负偶数，$x_1<\\cdots<x_n$ 是实数，且 $f:(0,\\infty)\\to(0,\\infty)$ 单调不增、对数凸。定义反对称矩阵 $A_f(x)$ 如下。\n\n$$\n(A_f(x))_{ij} =\n\\begin{cases}\nf(x_j-x_i), & i<j,\\\\\n0, & i=j,\\\\\n-f(x_i-x_j), & i>j.\n\\end{cases}\n$$\n\n集合 $\\{1,\\ldots,n\\}$ 的完美匹配是将其划分为若干无序二元组。将匹配 $M$ 的权重记为 $w(M)$。\n\n$$\nw(M)=\\prod_{\\substack{\\{i,j\\}\\in M\\\\ i<j}} f(x_j-x_i)\n$$\n\n记 $\\operatorname{cr}(N)$ 为 $N$ 中交叉边对的数目，每对只计一次。例如，当 $i<k<j<\\ell$ 时，$\\{i,j\\}$ 与 $\\{k,\\ell\\}$ 交叉。按指标的递增次序，Pfaffian 由所有完美匹配 $N$ 的带符号权重求和得到。\n\n$$\n\\operatorname{Pf}(A_f(x))=\\sum_N (-1)^{\\operatorname{cr}(N)}w(N).\n$$\n\n猜想断言对每个完美匹配 $M$ 都有\n\n$$\nw(M)\\le \\operatorname{Pf}(A_f(x)).\n$$\n\n当 $n=0$ 时，空匹配的权重与 Pfaffian 均取 $1$。",
+          "title": "Johnson 关于所有完美匹配的 Pfaffian 下界猜想（猜想 7.1）",
+          "value": "彩虹匹配下界将 Pfaffian 与完全嵌套匹配的乘积作比较。对于对数凸核，猜想 7.1 将这一比较推广到所有匹配，因此也涵盖最大的匹配乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Johnson"
+        ],
+        "locator": "§7, “Further Directions”, Conjecture 7.1, printed and PDF p. 14.",
+        "path": "README.md",
+        "prior_credit": "William Johnson posed Conjecture 7.1 and established the four-point case in the preceding Remark. Theorem 1.1 gives the rainbow matching bound. TrureTuring proves the full conjecture in the fixed Lean declaration cited below.",
+        "revision": "1d28a4884410750b114402f6330e18210bde1e52",
+        "sha256": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2"
+      },
+      "state": "preparing",
+      "target_digest": "f134af2b213bce2e17064fc683936b21eb72e867fac79d596a6cc65c62828798"
+    }
+  }
 }
