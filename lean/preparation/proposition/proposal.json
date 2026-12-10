@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative even integer,",
+      "id": "even-board",
+      "lean_fragment": "∀ (k : ℕ) (f : ℝ → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $x_1<\\cdots<x_n$ be real numbers,",
+      "id": "ordered-real-coordinates",
+      "lean_fragment": "∀ (x : Fin (2 * k) → ℝ), StrictMono x → ∀ p : PerfectMatching k,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The kernel is positive on the entire half-line $(0,\\infty)$.",
+      "id": "positive-kernel",
+      "lean_fragment": "(∀ t ∈ Set.Ioi (0 : ℝ), 0 < f t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is nonincreasing there, and $t\\mapsto\\log f(t)$ is convex on the same domain.",
+      "id": "nonincreasing-kernel",
+      "lean_fragment": "AntitoneOn f (Set.Ioi 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$t\\mapsto\\log f(t)$ is convex on the same domain.",
+      "id": "log-convex-kernel",
+      "lean_fragment": "ConvexOn ℝ (Set.Ioi 0) (fun t => Real.log (f t)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(A_f(x))_{ij} =\n\\begin{cases}\nf(x_j-x_i), & i<j,\\\\\n0, & i=j,\\\\\n-f(x_i-x_j), & i>j.\n\\end{cases}\n$$",
+      "id": "skew-kernel-matrix",
+      "lean_fragment": "fun i j => if i < j then f (x j - x i) else if j < i then -f (x i - x j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A perfect matching of $\\{1,\\ldots,n\\}$ is a partition into unordered pairs.",
+      "id": "perfect-matching",
+      "lean_fragment": "Function.Involutive p ∧ ∀ i, p i ≠ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "w(M)=\\prod_{\\substack{\\{i,j\\}\\in M\\\\ i<j}} f(x_j-x_i)",
+      "id": "matching-weight",
+      "lean_fragment": "(∏ i : lowerEndpoints (k := k) p, f (x (p.val i.val) - x i.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{cr}(N)$ for the number of unordered pairs of edges in $N$ whose endpoints interleave (for example, $\\{i,j\\}$ and $\\{k,\\ell\\}$ with $i<k<j<\\ell$). With the indices in increasing order, the Pfaffian is the following sum over all perfect matchings $N$.\n\n$$\n\\operatorname{Pf}(A_f(x))=\\sum_N (-1)^{\\operatorname{cr}(N)}w(N).\n$$",
+      "id": "signed-pfaffian",
+      "lean_fragment": "  ∑ σ ∈ normalizedListings k,\n    ((Equiv.Perm.sign σ : ℤ) : R) *\n      ∏ i : Fin k, A (σ ⟨2 * i.val, by omega⟩) (σ ⟨2 * i.val + 1, by omega⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every perfect matching $M$,\n\n$$\nw(M)\\le \\operatorname{Pf}(A_f(x)).\n$$",
+      "id": "universal-bound",
+      "lean_fragment": "∀ (x : Fin (2 * k) → ℝ), StrictMono x → ∀ p : PerfectMatching k,\n      (∏ i : lowerEndpoints (k := k) p, f (x (p.val i.val) - x i.val)) ≤\n        pfaffian (k := k) (kernelSkew (k := k) f x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=0$, the empty matching has weight $1$ and the Pfaffian is $1$.",
+      "id": "empty-board",
+      "lean_fragment": "(Finset.univ : Finset (Equiv.Perm (Fin (2 * k)))).filter",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d28a4884410750b114402f6330e18210bde1e52",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the entire Conjecture 7.1 for even finite ordered configurations. It fixes the matching and sign conventions and includes the empty Pfaffian convention of §3.",
+      "credit": "William Johnson posed Conjecture 7.1 in arXiv:2610.24371v1 and proved the four-point comparison and the rainbow bound in that version. The fixed TrureTuring declaration supplies the complete formal result.",
+      "motivation": "The Pfaffian combines matching products with crossing signs, so bounding it below by the largest single product requires control of cancellation. Johnson isolated log-convex kernels as the class in which every matching product might be a lower bound.",
+      "statement": "Let $n$ be a nonnegative even integer, let $x_1<\\cdots<x_n$ be real numbers, and let $f:(0,\\infty)\\to(0,\\infty)$ be nonincreasing and log-convex. Define the skew-symmetric matrix $A_f(x)$ by\n\n$$\n(A_f(x))_{ij} =\n\\begin{cases}\nf(x_j-x_i), & i<j,\\\\\n0, & i=j,\\\\\n-f(x_i-x_j), & i>j.\n\\end{cases}\n$$\n\nA perfect matching of $\\{1,\\ldots,n\\}$ is a partition into unordered pairs. Write $w(M)$ for the weight of a matching $M$.\n\n$$\nw(M)=\\prod_{\\substack{\\{i,j\\}\\in M\\\\ i<j}} f(x_j-x_i)\n$$\n\nWrite $\\operatorname{cr}(N)$ for the number of unordered pairs of edges in $N$ whose endpoints interleave (for example, $\\{i,j\\}$ and $\\{k,\\ell\\}$ with $i<k<j<\\ell$). With the indices in increasing order, the Pfaffian is the following sum over all perfect matchings $N$.\n\n$$\n\\operatorname{Pf}(A_f(x))=\\sum_N (-1)^{\\operatorname{cr}(N)}w(N).\n$$\n\nThe conjecture asserts that for every perfect matching $M$,\n\n$$\nw(M)\\le \\operatorname{Pf}(A_f(x)).\n$$\n\nFor $n=0$, the empty matching has weight $1$ and the Pfaffian is $1$.",
+      "title": "Johnson’s Conjecture 7.1 on Pfaffian bounds for all perfect matchings"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想 7.1 对所有有限偶数阶严格有序实点列的断言，确定匹配与符号约定，并纳入论文第 3 节的空 Pfaffian 约定。",
+      "credit": "William Johnson 在 arXiv:2610.24371v1 中提出猜想 7.1，并在该版证明四点情形和彩虹匹配下界。固定的 TrureTuring 声明给出完整的形式化结果。",
+      "motivation": "Pfaffian 对各完美匹配的权重作带符号求和，因而用最大的单个匹配权重给出下界需要控制抵消。Johnson 提出在对数凸核的条件下，每个匹配权重都可能是下界。",
+      "statement": "设 $n$ 是非负偶数，$x_1<\\cdots<x_n$ 是实数，且 $f:(0,\\infty)\\to(0,\\infty)$ 单调不增、对数凸。定义反对称矩阵 $A_f(x)$ 如下。\n\n$$\n(A_f(x))_{ij} =\n\\begin{cases}\nf(x_j-x_i), & i<j,\\\\\n0, & i=j,\\\\\n-f(x_i-x_j), & i>j.\n\\end{cases}\n$$\n\n集合 $\\{1,\\ldots,n\\}$ 的完美匹配是将其划分为若干无序二元组。将匹配 $M$ 的权重记为 $w(M)$。\n\n$$\nw(M)=\\prod_{\\substack{\\{i,j\\}\\in M\\\\ i<j}} f(x_j-x_i)\n$$\n\n记 $\\operatorname{cr}(N)$ 为 $N$ 中交叉边对的数目，每对只计一次。例如，当 $i<k<j<\\ell$ 时，$\\{i,j\\}$ 与 $\\{k,\\ell\\}$ 交叉。按指标的递增次序，Pfaffian 由所有完美匹配 $N$ 的带符号权重求和得到。\n\n$$\n\\operatorname{Pf}(A_f(x))=\\sum_N (-1)^{\\operatorname{cr}(N)}w(N).\n$$\n\n猜想断言对每个完美匹配 $M$ 都有\n\n$$\nw(M)\\le \\operatorname{Pf}(A_f(x)).\n$$\n\n当 $n=0$ 时，空匹配的权重与 Pfaffian 均取 $1$。",
+      "title": "Johnson 关于所有完美匹配的 Pfaffian 下界猜想（猜想 7.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082800-CE2D-JohnsonPfaffianAllPerfectMatchings",
+  "review_scope": {
+    "boundary_cases": "At k = 0 the matching involution and permutation are both empty and unique. The factor products and sign equal one. At k = 1 there is one matching and its product equals the Pfaffian.",
+    "correspondence": {
+      "conclusion": "For every perfect matching of the even board, its product of upper-triangular entries is at most the signed Pfaffian sum over all perfect matchings.",
+      "correspondence": "The shift i.val + 1 preserves order. A fixed-point-free involution represents the pair partition and its lower endpoints represent the factors. Ordered pairs give a unique normalized permutation per matching and its inversion parity equals the crossing parity.",
+      "definitions": "The matrix has f(x_j-x_i) above the diagonal, zero on it and the negative transpose below it. A matching is a partition into pairs. Its weight uses each edge once and its Pfaffian sign is the parity of the crossing count.",
+      "hypotheses": "The real kernel is positive and nonincreasing on the entire strict positive half-line, and its real logarithm is convex there. The tuple is strictly increasing in the index order.",
+      "reviewer": "site-review-fdyg4u6QLeATLvH76Bd3SdWQe9mPrPoFzOUKutwdvyM",
+      "scope": "The target is the all-matching assertion at arbitrary even order. Johnson proves the rainbow bound and four-point case and gives the noncrossing reduction. The full affirmative theorem is cited separately at a fixed TrureTuring commit.",
+      "source_statement": "William Johnson, arXiv:2610.24371v1, §7, Conjecture 7.1, printed and PDF page 14. The kernel matrix is defined in §1, page 1, and the matching expansion in §3, pages 3–4."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the matching, kernel matrix and Pfaffian locally. Its proposition depends on those definitions. The optional proof citation imports TrureTuring separately at a fixed revision.",
+    "domains": "A natural half-order k gives the board Fin (2 * k) of real coordinates. A total real function represents the source kernel by restriction to Set.Ioi 0. Its extension away from that domain imposes no kernel condition.",
+    "nonvacuity": "The constant positive kernel f(t) = 1 and coordinates x(i) = i.val satisfy the hypotheses on every board. Adjacent pairs give a perfect matching at each half-order, including the empty one.",
+    "preparer": "site-publication-1d28a4884410750b114402f6330e18210bde1e52",
+    "reviewer": "site-review-fdyg4u6QLeATLvH76Bd3SdWQe9mPrPoFzOUKutwdvyM",
+    "source_sha256": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2",
+    "target_digest": "f134af2b213bce2e17064fc683936b21eb72e867fac79d596a6cc65c62828798"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Johnson"
+    ],
+    "locator": "§7, “Further Directions”, Conjecture 7.1, printed and PDF p. 14.",
+    "path": "README.md",
+    "prior_credit": "William Johnson posed Conjecture 7.1 and established the four-point case in the preceding Remark. Theorem 1.1 gives the rainbow matching bound. TrureTuring proves the full conjecture in the fixed Lean declaration cited below.",
+    "revision": "1d28a4884410750b114402f6330e18210bde1e52",
+    "sha256": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2"
+  },
+  "source_digest": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2",
+  "sources": {
+    "README.md": {
+      "sha256": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A pairing assigns to each vertex its distinct partner. -/\nprivate abbrev PerfectMatching (k : ℕ) := {p : Fin (2 * k) → Fin (2 * k) //\n  Function.Involutive p ∧ ∀ i, p i ≠ i}\n\nprivate def lowerEndpoints {k : ℕ} (p : PerfectMatching k) : Finset (Fin (2 * k)) :=\n  Finset.univ.filter (fun i => i < p.val i)\n\n/-- List each pair increasingly and order the pairs by their smaller vertices. -/\nprivate def normalizedListings (k : ℕ) : Finset (Equiv.Perm (Fin (2 * k))) :=\n  (Finset.univ : Finset (Equiv.Perm (Fin (2 * k)))).filter (fun σ =>\n    (∀ i : Fin k, σ ⟨2 * i.val, by omega⟩ < σ ⟨2 * i.val + 1, by omega⟩) ∧\n    ∀ i j : Fin k, i < j → σ ⟨2 * i.val, by omega⟩ < σ ⟨2 * j.val, by omega⟩)\n\n/-- The Pfaffian sums signed products with one listing for each pairing. -/\nprivate def pfaffian {R : Type*} [CommRing R] {k : ℕ}\n    (A : Matrix (Fin (2 * k)) (Fin (2 * k)) R) : R :=\n  ∑ σ ∈ normalizedListings k,\n    ((Equiv.Perm.sign σ : ℤ) : R) *\n      ∏ i : Fin k, A (σ ⟨2 * i.val, by omega⟩) (σ ⟨2 * i.val + 1, by omega⟩)\n\nprivate noncomputable def kernelSkew {k : ℕ} (f : ℝ → ℝ) (x : Fin (2 * k) → ℝ) :\n    Matrix (Fin (2 * k)) (Fin (2 * k)) ℝ :=\n  fun i j => if i < j then f (x j - x i) else if j < i then -f (x i - x j) else 0\n\n/-- Johnson's Conjecture 7.1 in arXiv:2610.24371v1, p. 14. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (f : ℝ → ℝ),\n    (∀ t ∈ Set.Ioi (0 : ℝ), 0 < f t) →\n    AntitoneOn f (Set.Ioi 0) →\n    ConvexOn ℝ (Set.Ioi 0) (fun t => Real.log (f t)) →\n    ∀ (x : Fin (2 * k) → ℝ), StrictMono x → ∀ p : PerfectMatching k,\n      (∏ i : lowerEndpoints (k := k) p, f (x (p.val i.val) - x i.val)) ≤\n        pfaffian (k := k) (kernelSkew (k := k) f x)\n",
+    "state": "preparing",
+    "target_digest": "f134af2b213bce2e17064fc683936b21eb72e867fac79d596a6cc65c62828798"
+  },
+  "target_id": "proposition"
+}
