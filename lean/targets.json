@@ -24,6 +24,30 @@
           "value": "彩虹匹配下界将 Pfaffian 与完全嵌套匹配的乘积作比较。对于对数凸核，猜想 7.1 将这一比较推广到所有匹配，因此也涵盖最大的匹配乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 the matching involution and permutation are both empty and unique. The factor products and sign equal one. At k = 1 there is one matching and its product equals the Pfaffian.",
+        "correspondence": {
+          "conclusion": "For every perfect matching of the even board, its product of upper-triangular entries is at most the signed Pfaffian sum over all perfect matchings.",
+          "correspondence": "The shift i.val + 1 preserves order. A fixed-point-free involution represents the pair partition and its lower endpoints represent the factors. Ordered pairs give a unique normalized permutation per matching and its inversion parity equals the crossing parity.",
+          "definitions": "The matrix has f(x_j-x_i) above the diagonal, zero on it and the negative transpose below it. A matching is a partition into pairs. Its weight uses each edge once and its Pfaffian sign is the parity of the crossing count.",
+          "hypotheses": "The real kernel is positive and nonincreasing on the entire strict positive half-line, and its real logarithm is convex there. The tuple is strictly increasing in the index order.",
+          "reviewer": "site-review-fdyg4u6QLeATLvH76Bd3SdWQe9mPrPoFzOUKutwdvyM",
+          "scope": "The target is the all-matching assertion at arbitrary even order. Johnson proves the rainbow bound and four-point case and gives the noncrossing reduction. The full affirmative theorem is cited separately at a fixed TrureTuring commit.",
+          "source_statement": "William Johnson, arXiv:2610.24371v1, §7, Conjecture 7.1, printed and PDF page 14. The kernel matrix is defined in §1, page 1, and the matching expansion in §3, pages 3–4."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the matching, kernel matrix and Pfaffian locally. Its proposition depends on those definitions. The optional proof citation imports TrureTuring separately at a fixed revision.",
+        "domains": "A natural half-order k gives the board Fin (2 * k) of real coordinates. A total real function represents the source kernel by restriction to Set.Ioi 0. Its extension away from that domain imposes no kernel condition.",
+        "evidence": {
+          "audit_sha256": "e5ecd9756e0f79c3ee94709027df083c8f5de4f94f2004e2648c4bc4b1e833bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0799726eadaef90dd0d6269f052867c2474be6308f855cd458cc71b94e06389"
+        },
+        "nonvacuity": "The constant positive kernel f(t) = 1 and coordinates x(i) = i.val satisfy the hypotheses on every board. Adjacent pairs give a perfect matching at each half-order, including the empty one.",
+        "preparer": "site-publication-1d28a4884410750b114402f6330e18210bde1e52",
+        "reviewer": "site-review-fdyg4u6QLeATLvH76Bd3SdWQe9mPrPoFzOUKutwdvyM",
+        "source_sha256": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2",
+        "target_digest": "f134af2b213bce2e17064fc683936b21eb72e867fac79d596a6cc65c62828798"
+      },
       "source": {
         "authors": [
           "William Johnson"
@@ -34,7 +58,7 @@
         "revision": "1d28a4884410750b114402f6330e18210bde1e52",
         "sha256": "4f3ad03e9c7451a8370b8bbbcc51456da737d298c1d6c4be4681f22fb5030bd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f134af2b213bce2e17064fc683936b21eb72e867fac79d596a6cc65c62828798"
     }
   }
